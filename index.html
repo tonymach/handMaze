@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hand-Mazing</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Hand-Mazing</h1>
+    <p class="tag">
+      Point your index finger at the screen to steer the ball through the maze.
+      Open palm resets. Closed fist pauses.
+    </p>
+  </header>
+
+  <main>
+    <section id="stage">
+      <canvas id="maze" width="720" height="720"></canvas>
+      <div id="hud">
+        <div class="hud-row"><span>Time</span><span id="time">0.0 s</span></div>
+        <div class="hud-row"><span>Bumps</span><span id="bumps">0</span></div>
+        <div class="hud-row"><span>Effort</span>
+          <div class="bar"><div id="effortFill"></div></div>
+        </div>
+        <div class="hud-row"><span>Status</span><span id="status">loading…</span></div>
+      </div>
+    </section>
+
+    <aside id="camBox">
+      <video id="cam" playsinline muted></video>
+      <canvas id="overlay" width="320" height="240"></canvas>
+      <div id="gesture">–</div>
+    </aside>
+  </main>
+
+  <footer>
+    <button id="newMaze">New maze</button>
+    <label>Size
+      <select id="size">
+        <option value="9">9 × 9</option>
+        <option value="13" selected>13 × 13</option>
+        <option value="19">19 × 19</option>
+        <option value="25">25 × 25</option>
+      </select>
+    </label>
+    <span class="hint">Served from https:// or localhost so the browser allows the camera.</span>
+  </footer>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
